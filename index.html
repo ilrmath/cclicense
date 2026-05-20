@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Creative Commons Visual Lab</title>
+<style>
+  :root{--bg:#f6fbff;--card:#fff;--ink:#123;--muted:#5c6b78;--sky:#6ecbff;--lime:#b9f56a;--yellow:#ffe76a;--pink:#ff91b3;--line:#d8e6ee;--ok:#1b9e61;--ng:#d94b4b;--warn:#cc8b00;--shadow:0 12px 30px rgba(30,70,100,.12)}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(135deg,#e8f8ff,#fffef0);color:var(--ink)}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px clamp(6px,1vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between}
+  h1{font-size:20px;margin:0}.small{font-size:12px;color:var(--muted)} main{padding:10px clamp(4px,1vw,14px);max-width:none;width:100%;margin:0;display:grid;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:14px}.grid{display:grid;grid-template-columns:330px 1fr;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  h2{font-size:18px;margin:0 0 10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:999px;padding:9px 13px;background:#eaf6ff;cursor:pointer;font-weight:700;color:#17465f}.btn.active{background:var(--sky)}.btn.good{background:var(--lime)}.btn.warn{background:var(--yellow)}
+  .license{font-size:28px;font-weight:900;letter-spacing:.5px}.icons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ico{width:44px;height:44px;border:3px solid #111;border-radius:50%;display:grid;place-items:center;font-weight:900;background:white;position:relative}.ico small{font-size:10px}.ico.nc::after{content:"";position:absolute;width:52px;height:4px;background:#111;transform:rotate(-35deg)}
+  .flow{display:grid;gap:10px}.step{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff}.num{width:34px;height:34px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:900}
+  .table{display:grid;grid-template-columns:110px repeat(3,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden}.cell{padding:10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:70px;background:#fff}.cell.head{background:#f1f9ff;font-weight:800;text-align:center}.licenseTile{cursor:pointer;transition:.2s}.licenseTile:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.08)}.licenseTile.sel{outline:4px solid var(--sky);background:#f3fbff}
+  .dashboard{display:grid;grid-template-columns:300px minmax(620px,1.8fr) minmax(260px,.65fr);gap:16px;align-items:start}.scenario{display:grid;gap:10px}.case{border:1px solid var(--line);border-radius:18px;padding:12px;background:#fff;cursor:pointer}.case:hover{background:#f8fdff}.case.sel{outline:4px solid var(--yellow)}
+  .work{border:3px dashed #a7d9f5;border-radius:24px;background:linear-gradient(160deg,#fff,#effbff);padding:16px;position:relative;overflow:hidden;min-height:360px}.poster{height:190px;border-radius:20px;background:linear-gradient(135deg,var(--yellow),var(--sky));display:grid;place-items:center;font-size:70px;box-shadow:inset 0 0 0 6px rgba(255,255,255,.45)}.derivativeView{display:grid;grid-template-columns:minmax(250px,1fr) 40px minmax(250px,1fr);gap:12px;align-items:stretch;margin-bottom:10px}.singleWorkView{display:block;margin-bottom:10px}.miniWork{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:18px;padding:10px}.singleWorkView .miniWork{min-height:300px}.miniPoster{height:100px;border-radius:14px;background:linear-gradient(135deg,var(--yellow),var(--sky));display:grid;place-items:center;font-size:48px;overflow:hidden}.singleWorkView .miniPoster{height:190px;font-size:70px}.miniPoster.derived{background:linear-gradient(135deg,#333,#7dd8ff);color:white}.arrowBox{display:grid;place-items:center;font-size:32px;font-weight:900;color:#3385c6}.miniCredit{font-size:12px;line-height:1.45;margin-top:8px}.miniCredit b{font-size:13px}.creditOk{border:2px solid var(--ok)}.creditNg{border:2px solid var(--ng);background:#fff6f6}.licenseSelect{width:100%;padding:6px;border-radius:10px;border:1px solid var(--line);font-weight:700;animation:lemonPulse 1.8s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,231,106,.9)}@keyframes lemonPulse{0%,100%{background:#fff;box-shadow:0 0 0 0 rgba(255,231,106,0)}50%{background:#fff7a8;box-shadow:0 0 0 8px rgba(255,231,106,.35)}}.stamp{display:none}.stamp .ico,.miniCreditMark .ico{width:36px;height:36px}.stamp .ico.nc::after,.miniCreditMark .ico.nc::after{width:44px}.stamp .license,.miniCreditMark .license{font-size:20px}.miniCreditMark{background:white;border:2px solid #111;border-radius:16px;padding:8px;min-width:190px}.miniCreditMark .icons{gap:6px}
+  .judge{font-size:30px;font-weight:900}.ok{color:var(--ok)}.ng{color:var(--ng)}.warnText{color:var(--warn)}.effect{height:20px;border-radius:999px;background:#e8eef2;overflow:hidden}.bar{height:100%;width:0%;background:linear-gradient(90deg,var(--lime),var(--sky));transition:.4s}.legend{display:flex;gap:10px;flex-wrap:wrap}.dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:4px}.dot.free{background:var(--lime)}.dot.limit{background:var(--yellow)}.dot.stop{background:var(--pink)}
+  .quizGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.choice{padding:12px;border:1px solid var(--line);border-radius:14px;background:white;cursor:pointer;margin-top:8px}.choice.correct{background:#e9ffe9;border-color:#59c77a}.choice.wrong{background:#fff0f0;border-color:#f27b7b}.score{font-size:22px;font-weight:900;background:#f1f9ff;border-radius:16px;padding:12px}
+  footer{padding:18px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:1250px){.dashboard{grid-template-columns:1fr}.derivativeView{grid-template-columns:1fr 40px 1fr}.grid,.two{grid-template-columns:1fr}.quizGrid{grid-template-columns:1fr}}@media(max-width:900px){.table{grid-template-columns:1fr}.cell{border-right:0}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Creative Commons Visual Lab</h1><div class="small">1で選ぶ → 2・3へ自動スクロール。同じ画面で判定と影響を見る。</div></div>
+  <div class="row"><button id="navMain" class="btn active" onclick="showMain()">学習ラボ</button><button id="navQuiz" class="btn" onclick="showQuiz()">チェックテスト</button></div>
+</header>
+<main>
+<section id="mainView" class="view">
+  <section class="grid">
+    <aside class="card">
+      <h2>1. CCの4条件</h2>
+      <div class="flow">
+        <div class="step"><div class="ico">BY</div><div><b>表示</b>：作者名・作品名・ライセンス等を示す。CCでは基本必須。</div></div>
+        <div class="step"><div class="ico nc">NC</div><div><b>非営利</b>：営利目的の利用は禁止。</div></div>
+        <div class="step"><div class="ico">SA</div><div><b>継承</b>：改変物も同じ条件で公開する。</div></div>
+        <div class="step"><div class="ico">ND</div><div><b>改変禁止</b>：改変した派生物は公開不可。</div></div>
+      </div>
+      <p class="small">※ ND と SA は同時につけない。改変不可なら「改変物を同じ条件で公開」も発生しないため。</p>
+    </aside>
+    <div class="card">
+      <h2>1. ライセンスをクリック</h2>
+      <div class="table" id="licenseTable"></div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="card">
+    <h2>2. 利用パターンを選ぶ ／ 3. 影響を同時に見る</h2>
+    <div class="dashboard">
+      <div>
+        <h2>2. 利用パターン</h2>
+        <div id="selectedPanel"></div>
+        <div class="scenario" id="cases" style="margin-top:12px"></div>
+      </div>
+      <div class="work">
+        <div id="workVisual"></div>
+        <h2>作品利用の判定</h2>
+        <p id="actionText">左の利用パターンを選んでください。</p>
+        <div id="judgeFlow" class="flow"></div>
+      </div>
+      <div>
+        <h2>3. 影響の度合いメーター</h2>
+        <div class="work" style="min-height:360px">
+          <div class="poster" style="height:120px;font-size:54px">🎨</div>
+          <h2 id="effectName"></h2>
+          <p id="effectText"></p>
+          <div class="legend"><span><i class="dot free"></i>自由に広がる</span><span><i class="dot limit"></i>条件付き</span><span><i class="dot stop"></i>止まりやすい</span></div>
+          <div class="flow" id="effectBars" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section id="quizView" class="view" style="display:none">
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>4. チェックテスト</h2><div class="score" id="score">0 / 0</div></div>
+    <p class="small">選択肢をクリックすると即時採点します。間違えても、もう一度選び直せます。</p>
+    <div id="quizBox" class="quizGrid"></div>
+  </div>
+</section>
+</main>
+<footer>授業用デモ：正確な法的判断は個別事情により変わります。</footer>
+<script>
+const licenses=[
+{id:'BY',nc:false,sa:false,nd:false,title:'CC BY',sub:'表示だけ。最も広がりやすい。',spread:95,remix:95,commerce:95,lock:10},
+{id:'BY-SA',nc:false,sa:true,nd:false,title:'CC BY-SA',sub:'改変OK。ただし同じ条件で継承。',spread:82,remix:80,commerce:85,lock:35},
+{id:'BY-ND',nc:false,sa:false,nd:true,title:'CC BY-ND',sub:'そのまま利用OK。改変公開は不可。',spread:65,remix:5,commerce:80,lock:75},
+{id:'BY-NC',nc:true,sa:false,nd:false,title:'CC BY-NC',sub:'非営利なら改変も利用も可。',spread:70,remix:75,commerce:5,lock:45},
+{id:'BY-NC-SA',nc:true,sa:true,nd:false,title:'CC BY-NC-SA',sub:'非営利・改変OK・同条件継承。',spread:62,remix:70,commerce:5,lock:60},
+{id:'BY-NC-ND',nc:true,sa:false,nd:true,title:'CC BY-NC-ND',sub:'非営利でそのままだけ。最も制限が強い。',spread:35,remix:3,commerce:3,lock:92}
+];
+const baseCasesNote=`※ SA（継承）を無視する違反は、SAが付いているライセンスでのみ意味を持ちます。`;
+const cases=[
+{id:'credit',title:'出典を書いて学校プリントに掲載',commercial:false,derivative:false,credit:true,desc:'作者名・作品名・ライセンスを書く。'},
+{id:'noCredit',title:'クレジットなしでSNS投稿',commercial:false,derivative:false,credit:false,desc:'表示条件を満たしていない。'},
+{id:'remix',title:'色を変えてポスター化して公開',commercial:false,derivative:true,credit:true,desc:'改変した派生物を公開する。'},
+{id:'sell',title:'広告付き動画に使用',commercial:true,derivative:false,credit:true,desc:'営利利用に近い利用。'},
+{id:'sellRemix',title:'改変して商品パッケージに使用',commercial:true,derivative:true,credit:true,desc:'営利利用＋改変。'},
+{id:'saGood',title:'SAをつけて継承し、改変作品を公開',commercial:false,derivative:true,credit:true,saOnly:true,desc:'SAが付いている作品を、同じ条件で継承して公開する。'},
+{id:'saBad',title:'SAを破棄して、別条件で改変作品を公開',commercial:false,derivative:true,credit:true,breakSA:true,saOnly:true,desc:'SAが付いている作品を、同じ条件で継承せずに公開する。'},
+{id:'private',title:'家庭内で自分だけ練習用に保存',commercial:false,derivative:false,credit:true,privateUse:true,desc:'公開・配布ではなく私的使用に近い。'}
+];
+let selected=licenses[0],selectedCase=cases[0],answers={},derivedLicenseMode='same';
+function icons(l){return `<div class="icons"><div class="ico"><small>CC</small></div><div class="ico"><small>BY</small></div>${l.nc?'<div class="ico nc"><small>NC</small></div>':''}${l.sa?'<div class="ico"><small>SA</small></div>':''}${l.nd?'<div class="ico"><small>ND</small></div>':''}</div>`}
+function buildTable(){const t=document.getElementById('licenseTable');t.innerHTML='<div class="cell head">利用目的</div><div class="cell head">改変可能</div><div class="cell head">改変可＋継承</div><div class="cell head">改変不可</div>';[['営利利用可',['BY','BY-SA','BY-ND']],['営利利用不可',['BY-NC','BY-NC-SA','BY-NC-ND']]].forEach(r=>{t.innerHTML+=`<div class="cell head">${r[0]}</div>`;r[1].forEach(id=>{const l=licenses.find(x=>x.id===id);t.innerHTML+=`<div class="cell licenseTile ${selected.id===id?'sel':''}" onclick="selectLicense('${id}')"><div class="license">${l.title}</div>${icons(l)}<div class="small">${l.sub}</div></div>`})})}
+function selectLicense(id){selected=licenses.find(l=>l.id===id);buildTable();renderAll();setTimeout(()=>document.getElementById('dashboard').scrollIntoView({behavior:'smooth',block:'start'}),80)}
+function showMain(){document.getElementById('mainView').style.display='block';document.getElementById('quizView').style.display='none';navMain.classList.add('active');navQuiz.classList.remove('active')}
+function showQuiz(){document.getElementById('mainView').style.display='none';document.getElementById('quizView').style.display='block';navQuiz.classList.add('active');navMain.classList.remove('active');window.scrollTo({top:0,behavior:'smooth'})}
+function okFor(l,c){if(c.privateUse)return[true,'OK寄り：公開・配布でなければCC条件問題になりにくい。ただし授業では公開時の条件確認を重視。'];if(!c.credit)return[false,'BY違反：クレジット表示がない'];if(l.nc&&c.commercial)return[false,'NC違反：営利利用は禁止'];if(l.nd&&c.derivative)return[false,'ND違反：改変した派生物の公開は禁止'];if(l.sa&&c.derivative&&(c.breakSA||derivedLicenseMode==='changed'))return[false,'SA違反：派生物も同じCCライセンスで継承する必要がある'];if(l.sa&&c.derivative)return[true,'OK：派生物にも同じCCライセンスを表示して継承している'];return[true,'OK：条件を満たしている']}
+function renderSelected(){selectedPanel.innerHTML=`<div class="license">${selected.title}</div>${icons(selected)}<p>${selected.sub}</p>`}
+function renderCases(){casesEl=document.getElementById('cases');casesEl.innerHTML='';const visibleCases=cases.filter(c=>!c.saOnly||selected.sa);if(!visibleCases.some(c=>c.id===selectedCase.id)){selectedCase=visibleCases[0]}visibleCases.forEach(c=>casesEl.innerHTML+=`<div class="case ${selectedCase.id===c.id?'sel':''}" onclick="selectedCase=cases.find(x=>x.id==='${c.id}');renderAll()"><b>${c.title}</b><div class="small">${c.desc}</div></div>`);if(selected.sa){casesEl.innerHTML+=`<div class="small" style="margin-top:6px;color:#666">${baseCasesNote}</div>`}}
+function renderWorkVisual(){const derived=selectedCase.derivative;const derivedTitle='猫の輝き';const derivedAuthor=derived?'根古 陽子を元に：生徒A':'根古 陽子';const shownLicense=(selected.sa&&derived&&derivedLicenseMode==='changed')?'CC BY-NC':selected.title;const shownIconLicense=(selected.sa&&derived&&derivedLicenseMode==='changed')?licenses.find(l=>l.id==='BY-NC'):selected;const derivedControls=selected.sa&&derived?`<div style="margin-top:8px"><select class="licenseSelect" aria-label="派生物ライセンス選択" onchange="derivedLicenseMode=this.value;renderAll()"><option value="same" ${derivedLicenseMode==='same'?'selected':''}>派生物も同じライセンスで継承</option><option value="changed" ${derivedLicenseMode==='changed'?'selected':''}>派生物のライセンスを変える</option></select></div>`:'';if(derived){workVisual.innerHTML=`<div class="derivativeView"><div class="miniWork"><div class="miniPoster">🐈</div><div class="miniCredit"><b>元作品</b><br>タイトル：『猫の輝き』<br>作者：根古 陽子<br>ライセンス：${selected.title}</div><div class="miniCreditMark" style="margin-top:8px">${icons(selected)}</div></div><div class="arrowBox">→</div><div class="miniWork ${selected.sa&&derivedLicenseMode==='changed'?'creditNg':'creditOk'}"><div class="miniPoster derived">🐈‍⬛</div><div class="miniCredit"><b>派生物</b><br>タイトル：『${derivedTitle}』<br>作者：${derivedAuthor}<br>ライセンス：${shownLicense}</div><div class="miniCreditMark" style="margin-top:8px">${icons(shownIconLicense)}</div>${derivedControls}</div></div>`}else{workVisual.innerHTML=`<div class="singleWorkView"><div class="miniWork"><div class="miniPoster">🐈</div><div class="miniCredit" style="font-size:15px"><b>クレジット表示の例</b><br>タイトル：『猫の輝き』<br>作者：根古 陽子<br>ライセンス：${selected.title}</div><div class="miniCreditMark" style="margin-top:10px;max-width:360px">${icons(selected)}</div></div></div>`}}
+function renderJudge(){if(!selected.sa||!selectedCase.derivative){derivedLicenseMode='same'}renderWorkVisual();const [ok,msg]=okFor(selected,selectedCase);actionText.innerHTML=`<b>利用：</b>${selectedCase.title}<br>${selectedCase.desc}`;const checks=[['表示 BY',selectedCase.credit||selectedCase.privateUse,selectedCase.privateUse?'公開しない想定':selectedCase.credit?'クレジットあり':'クレジットなし'],['非営利 NC',!(selected.nc&&selectedCase.commercial),selected.nc?'営利利用か確認':'NCなし'],['改変禁止 ND',!(selected.nd&&selectedCase.derivative),selected.nd?'改変の有無を確認':'NDなし'],['継承 SA',!(selected.sa&&selectedCase.derivative&&(selectedCase.breakSA||derivedLicenseMode==='changed')),selected.sa?'派生物も同じ条件で公開するか確認':'SAなし']];judgeFlow.innerHTML=`<div class="judge ${ok?'ok':'ng'}">${ok?'利用OK':'利用NG'}</div><p>${msg}</p>`+checks.map((x,i)=>`<div class="step"><div class="num">${i+1}</div><div><b>${x[0]}</b><br><span class="${x[1]?'ok':'ng'}">${x[1]?'クリア':'ストップ'}</span>：${x[2]}</div></div>`).join('')}
+function renderEffect(){effectName.textContent=selected.title;effectText.textContent=selected.nd?'作品の形は守られやすい一方、翻訳・切り抜き・編集などの広がりは止まりやすい。':selected.sa?'改変が広がるが、次の作品にも同じ自由を残す。教材・共同制作と相性がよい。':selected.nc?'非営利の学習・趣味利用には広がるが、企業利用や広告利用は止まる。':'クレジット表示だけで利用しやすく、もっとも広く流通しやすい。';effectBars.innerHTML=[['広がりやすさ',selected.spread],['改変・翻訳のしやすさ',selected.remix],['営利利用のしやすさ',selected.commerce],['制限の強さ',selected.lock]].map((b,i)=>`<div class="step"><div class="num">${i+1}</div><div><b>${b[0]}</b><div class="effect"><div class="bar" style="width:${b[1]}%"></div></div><span class="small">${b[1]}%</span></div></div>`).join('')}
+const quiz=[
+{q:'CCライセンスで基本的に必須の条件は？',a:'BY',cs:['NC','BY','ND','SA']},
+{q:'改変した作品も同じ条件で公開させるのは？',a:'SA',cs:['SA','ND','CC0','NC']},
+{q:'改変した派生物の公開を禁止するのは？',a:'ND',cs:['BY','NC','ND','SA']},
+{q:'営利利用を禁止する条件は？',a:'NC',cs:['NC','ND','BY','SA']},
+{q:'CC BY-NC-NDでできる可能性が高いのは？',a:'非営利でそのまま紹介し、クレジットを書く',cs:['色を変えて販売する','非営利でそのまま紹介し、クレジットを書く','クレジットなしで配る','改変して別ライセンスで公開']},
+{q:'CC BYで広告付きWeb記事に使う場合、重要なのは？',a:'クレジットを表示する',cs:['絶対に使えない','クレジットを表示する','改変してはいけない','同じライセンスにする']},
+{q:'ND作品をトリミング・色変更して公開するのは？',a:'原則NG',cs:['原則OK','原則NG','SAをつければOK','NCならOK']},
+{q:'SA作品を改変して公開するとき必要なのは？',a:'同じ条件で公開する',cs:['クレジットを消す','同じ条件で公開する','営利利用に変える','NDを追加する']},
+{q:'NDとSAが併存しない理由に近いものは？',a:'改変不可なら改変物の継承が発生しないから',cs:['BYが不要になるから','改変不可なら改変物の継承が発生しないから','NCと同じ意味だから','著作権が消えるから']},
+{q:'CC0に最も近い説明は？',a:'権利をできるだけ放棄し自由利用に近づける',cs:['必ず非営利','改変禁止','権利をできるだけ放棄し自由利用に近づける','表示だけ必須']},
+{q:'CC BY-NC-SAの作品を改変して非営利サイトで公開するなら？',a:'クレジット表示＋同じ条件で公開',cs:['何も書かず公開','クレジット表示＋同じ条件で公開','販売すればOK','NDをつければOK']},
+{q:'Openverseなどで画像を探すとき確認すべきものは？',a:'CCライセンスの種類とクレジット情報',cs:['画像の色だけ','CCライセンスの種類とクレジット情報','ファイルサイズだけ','撮影カメラだけ']}
+];
+function renderQuiz(){quizBox.innerHTML=quiz.map((q,idx)=>`<div class="card"><b>Q${idx+1}. ${q.q}</b>${q.cs.map(c=>`<div class="choice" onclick="answer(${idx},'${c.replaceAll("'","\\'")}')">${c}</div>`).join('')}</div>`).join('');updateScore()}
+function answer(i,c){answers[i]=c;renderQuiz();const card=quizBox.children[i];[...card.querySelectorAll('.choice')].forEach(ch=>{if(ch.textContent===quiz[i].a)ch.classList.add('correct');if(ch.textContent===c&&c!==quiz[i].a)ch.classList.add('wrong')})}
+function updateScore(){let done=Object.keys(answers).length;let correct=quiz.filter((q,i)=>answers[i]===q.a).length;score.textContent=`${correct} / ${quiz.length}（回答 ${done}）`}
+function renderAll(){renderSelected();renderCases();renderJudge();renderEffect()}
+buildTable();renderAll();renderQuiz();
+</script>
+</body>
+</html>
